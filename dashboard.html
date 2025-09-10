@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>CryptoLedgerX Dashboard</title></head>
+<body>
+<h2>Admin Dashboard</h2>
+<p>Total Reports Generated: {{ total_reports }}</p>
+<h3>Paid Reports by Crypto</h3>
+<ul>
+{% for crypto,count in total_paid.items() %}
+<li>{{ crypto }}: {{ count }}</li>
+{% endfor %}
+</ul>
+<h3>Recent Reports</h3>
+<table border="1">
+<tr><th>Timestamp</th><th>Crypto</th><th>Paid</th></tr>
+{% for row in recent %}
+<tr><td>{{ row.Timestamp }}</td><td>{{ row.Crypto }}</td><td>{{ row.Paid }}</td></tr>
+{% endfor %}
+</table>
+</body>
+</html>

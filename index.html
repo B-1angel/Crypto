@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>CryptoLedgerX</title></head>
+<body>
+<h2>CryptoLedgerX - Crypto Sales Report Tool</h2>
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="file" required><br><br>
+<label>Select Crypto to Pay:</label>
+<select name="crypto" required>
+<option value="">--Select--</option>
+<option value="BTC">Bitcoin</option>
+<option value="ETH">Ethereum</option>
+<option value="USDT">USDT (ERC20)</option>
+</select><br><br>
+<p>Send crypto to the selected wallet below:</p>
+<ul>
+<li>BTC: {{ wallets.BTC }}</li>
+<li>ETH: {{ wallets.ETH }}</li>
+<li>USDT: {{ wallets.USDT }}</li>
+</ul>
+<button type="submit">Generate Report</button>
+</form>
+{% if result %}
+<h3>Result:</h3><pre>{{ result }}</pre>
+{% endif %}
+</body>
+</html>
